@@ -1,0 +1,74 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  favorites UserTool[]
+  projects  Project[]
+
+  @@map("users")
+}
+
+model Tool {
+  id          String @id @default(cuid())
+  name        String
+  url         String
+  category    String
+  description String?
+  icon        String?
+
+  favoriteBy UserTool[]
+
+  @@map("tools")
+}
+
+model UserTool {
+  userId String
+  toolId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tool   Tool   @relation(fields: [toolId], references: [id], onDelete: Cascade)
+
+  @@id([userId, toolId])
+  @@map("user_tools")
+}
+
+model Template {
+  id          String  @id @default(cuid())
+  name        String
+  description String
+  replitUrl   String
+  category    String
+  tags        String
+  imageUrl    String?
+
+  @@map("templates")
+}
+
+model Project {
+  id           String   @id @default(cuid())
+  name         String
+  replitUrl    String
+  deployStatus String   @default("not_deployed")
+  userId       String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("projects")
+}

@@ -1,0 +1,157 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #0a0a0a;
+  color: #ffffff;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 50%, rgba(0, 255, 136, 0.02) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111111;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #404040;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00ff88;
+}
+
+/* Terminal-like text selection */
+::selection {
+  background: #00ff88;
+  color: #0a0a0a;
+}
+
+/* Custom utilities */
+@layer utilities {
+  .glow {
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+  }
+  
+  .glow-hover:hover {
+    box-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
+    transition: box-shadow 0.3s ease;
+  }
+  
+  .text-shadow {
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+  }
+  
+  .gradient-bg {
+    background: linear-gradient(135deg, #0a0a0a 0%, #111111 50%, #1a1a1a 100%);
+  }
+  
+  .border-gradient {
+    border: 1px solid;
+    border-image: linear-gradient(135deg, #00ff88, #00aaff, #aa00ff) 1;
+  }
+  
+  .backdrop-blur-glass {
+    backdrop-filter: blur(10px);
+    background: rgba(26, 26, 26, 0.8);
+  }
+}
+
+/* Component styles */
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-neon-green to-neon-cyan text-dark-900 font-semibold px-8 py-4 rounded-xl transition-all duration-300 transform hover:scale-105 hover:shadow-neon-green;
+    background-size: 200% 200%;
+    animation: gradientShift 3s ease infinite;
+  }
+  
+  .btn-secondary {
+    @apply bg-transparent border-2 border-neon-green text-neon-green hover:bg-neon-green hover:text-dark-900 font-semibold px-8 py-4 rounded-xl transition-all duration-300 transform hover:scale-105 hover:shadow-neon-green;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .btn-secondary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.2), transparent);
+    transition: left 0.5s;
+  }
+  
+  .btn-secondary:hover::before {
+    left: 100%;
+  }
+  
+  .card {
+    @apply bg-dark-850/80 border border-dark-650 rounded-2xl p-8 backdrop-blur-xl shadow-cyber;
+    background-image: linear-gradient(135deg, rgba(0, 255, 136, 0.05) 0%, rgba(0, 0, 0, 0.3) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.5), transparent);
+  }
+  
+  .input {
+    @apply bg-dark-850/50 border-2 border-dark-650 text-white placeholder-dark-300 px-6 py-4 rounded-xl focus:border-neon-green focus:shadow-neon-green transition-all duration-300 backdrop-blur-sm;
+    background-image: linear-gradient(135deg, rgba(0, 255, 136, 0.02) 0%, rgba(0, 0, 0, 0.5) 100%);
+  }
+  
+  .input:focus {
+    @apply ring-2 ring-neon-green/30;
+  }
+  
+  .modal {
+    @apply fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm bg-dark-850/90 border border-dark-650 rounded-2xl shadow-2xl backdrop-blur-2xl;
+    background-image: linear-gradient(135deg, rgba(0, 255, 136, 0.05) 0%, rgba(0, 0, 0, 0.8) 100%);
+  }
+  
+  .sidebar {
+    @apply fixed left-0 top-0 h-full w-64 bg-dark-900/95 border-r border-dark-700 p-6 transform transition-transform duration-300 backdrop-blur-xl;
+    background-image: linear-gradient(180deg, rgba(0, 255, 136, 0.02) 0%, rgba(0, 0, 0, 0.8) 100%);
+  }
+}
